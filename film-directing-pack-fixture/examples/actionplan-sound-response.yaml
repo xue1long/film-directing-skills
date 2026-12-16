@@ -1,0 +1,65 @@
+# Synthetic teaching example. The wrapper metadata below is not part of the D1 ActionPlan object.
+# D1 artifact-envelope source_refs would point to SYN-SOURCE-001; event source_ref below means the sound cue.
+# Synthetic aliases: SCENE-SYN-001 is this bounded exercise; CHAR-MARA is Mara; SOUND-BUZZER-001 is the buzzer cue.
+# Event evidence notes outside action_plan: ACT-001 -> "A sharp buzzer sounds"; ACT-002 -> "startling Mara".
+example_metadata:
+  source_id: SYN-SOURCE-001
+  source_excerpt: "A sharp buzzer sounds, startling Mara."
+  source_scope: "Complete for this miniature example; it does not describe the physical mechanics of the startle."
+
+action_plan:
+  action_plan_id: DIR-ACTION-SYN-001
+  scene_ref: SCENE-SYN-001
+
+  actors:
+    - actor_ref: CHAR-MARA
+
+  events:
+    - event_id: ACT-001
+      event_kind: stimulus
+      agency: external_stimulus
+      actor_ref: null
+      source_ref: SOUND-BUZZER-001
+      target_refs:
+        - CHAR-MARA
+      cause_refs: []
+      timing:
+        sequence_group: G1
+        order: 1
+        start_offset_ms: null
+        duration_ms: null
+        depends_on: []
+
+    - event_id: ACT-002
+      event_kind: reaction
+      agency: reflexive
+      actor_ref: CHAR-MARA
+      source_ref: null
+      target_refs:
+        - CHAR-MARA
+      cause_refs:
+        - ACT-001
+      timing:
+        sequence_group: G1
+        order: 2
+        start_offset_ms: null
+        duration_ms: null
+        depends_on: []
+
+  constraints:
+    must_preserve:
+      - "A sharp buzzer sounds."
+      - "The buzzer startles Mara."
+    forbidden_interpretations:
+      - "Mara performs a specific body movement not stated by the source."
+      - "Mara contacts or drops an object."
+
+  verification_refs: []
+
+result:
+  disposition: needs_clarification
+  assumptions: []
+  unresolved_questions:
+    - event_ref: ACT-002
+      class: missing
+      question: "What visible physical response, if any, is established for Mara's startle?"
